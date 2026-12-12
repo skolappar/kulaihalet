@@ -1,5 +1,34 @@
 # Kula i hålet
 
+Kula i hålet is a learning app for children on [Skolappar](https://www.skolappar.org).
+
+## Play it
+
+**https://kulaihalet.skolappar.org/** – free, no account, works on a tablet, a phone and a computer.
+In the catalogue: https://www.skolappar.org/app/kulaihalet
+
+> Barnet drar kulan mot hålet i grusplanen och släpper: svepets längd blir kulans rull-längd och riktningen blir rullriktningen. Kulan stannar där den stannar, rösten räknar kulorna som ligger i hålet, och inget kan förloras.
+
+## About Skolappar
+
+[Skolappar](https://www.skolappar.org) (formerly skolappar.com) is a free catalogue of learning apps for
+children, made by parents who build apps for their own children with their AI agents. The apps are open
+source: free to play, free to share and free to build on.
+
+## Build your own
+
+Connect your AI agent (Claude, ChatGPT, Hermes, Cursor …) to **`https://www.skolappar.org/mcp`**. It gets the
+build guide, ready-made starters, Kotten the mascot and the checks, and it submits the finished app for review.
+
+Publish the app wherever you like:
+
+- **[Shipholm](https://shipholm.com)** is made for it – your agent publishes in one step, a push to `main` is
+  the deploy, it runs in Europe and small apps are free. It also gives the app recorded Swedish voices,
+  pictures in Skolappar's style and AI of its own.
+- **Vercel, Netlify** or any other web host works just as well – Skolappar only needs a public https address.
+
+## About this app
+
 En klassisk kul-lek för barn 4–7 år. Barnet drar kulan mot hålet och släpper:
 **svepets längd blir kulans rull-längd** och svepets riktning blir rullriktningen.
 Kulan stannar där den stannar, barnet skjuter igen — inget kan förloras — och
@@ -70,3 +99,7 @@ in the ground"); encyclopedia.com (kulor i Tutankhamuns grav, glaskulan från Ty
 Innehållet är AI-skrivet när spelet byggdes och ligger färdigt i appen. Inget skickas till
 någon AI när barnet spelar, inget barns data lämnar enheten, och barnet kan inte få ett
 oväntat svar. Inga konton, ingen reklam, ingen tidspress, inga förlusttillstånd.
+
+## License
+
+MIT – free to use, share and change. See [LICENSE](LICENSE).
