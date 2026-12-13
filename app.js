@@ -120,9 +120,12 @@ function layout() {
   LAY = {
     land: land, topPad: topPad, botPad: botPad, pad: pad,
     field: field, hand: hand, ballR: ballR, holeR: holeR, maxD: maxD,
-    kWidth: Math.max(58, Math.min(W, H) * 0.145)
+    kWidth: Math.max(84, Math.min(W, H) * 0.145)   // Skolappar's guide: a clear size for the youngest
   };
-  LAY.kx = Math.max(LAY.kWidth * 0.58, field.x0 + LAY.kWidth * 0.30);
+  /* Kotten stands beside the ball (not behind it) and right of the "again" button of the end screen */
+  const igenR = Math.max(32, Math.min(W, H) * 0.058);
+  LAY.kx = Math.max(hand.x + ballR * 1.5 + LAY.kWidth * 0.40,
+                    Math.max(igenR + 18, W * 0.10) + igenR * 1.25 + LAY.kWidth * 0.40);
   LAY.ky = field.y1 - 2;
   LAY.speaker = { r: Math.max(24, Math.min(W, H) * 0.043), x: 0, y: topPad * 0.45 };
   LAY.speaker.x = 88 + LAY.speaker.r + 6;
@@ -788,7 +791,7 @@ function drawIntro() {
   for (let i = 0; i < 3; i++) {
     drawKula(LAY.icx - R * 1.15 + i * R * 0.44, LAY.icy + R * (0.42 - i * 0.20), R * 0.20, KULFARG[i]);
   }
-  drawKotten(LAY.iKx, LAY.iKy, LAY.kWidth * 0.92, true);
+  drawKotten(LAY.iKx, LAY.iKy, Math.min(140, Math.max(104, LAY.kWidth * 0.92)), true);
 
   const fs = Math.max(20, Math.min(W, H) * 0.052);
   ctx.save();
