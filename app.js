@@ -113,7 +113,7 @@ function layout() {
   field.h = field.y1 - field.y0;
 
   const ballR = Math.max(10, Math.min(22, Math.min(W, H) * 0.028));
-  const hand = { x: field.x0 + ballR * 2.6, y: field.y1 - ballR * 2.6 };
+  const hand = { x: field.x0 + ballR * 4.2, y: field.y1 - ballR * 2.6 };   // the waiting marbles beside it stay on the screen
   const holeR = Math.max(26, Math.min(56, Math.min(W, H) * 0.066));
   const maxD = Math.hypot(field.x1 * 0.94 - hand.x, field.y0 + holeR - hand.y);
 
@@ -131,25 +131,38 @@ function layout() {
   LAY.speaker.x = 88 + LAY.speaker.r + 6;
   LAY.stars = { x: W - 16, y: topPad * 0.45, r: Math.max(8, Math.min(14, Math.min(W, H) * 0.019)) };
   const r = Math.max(34, Math.min(W, H) * 0.072);
-  LAY.btn = { x: W * 0.5, y: H - botPad - r - 14, r: r };
+  const fsI = Math.max(20, Math.min(W, H) * 0.052);   // the start screen's text size (as in drawIntro)
+  LAY.btn = { x: W * 0.5, y: H - botPad - r - fsI * 1.05 - 8, r: r };   // the "Börja" label under it stays on the screen
 
   /* intro-skärmen har egen hage mitt på skärmen */
-  LAY.iR = Math.max(70, Math.min(W * 0.30, (field.h * 0.62) * 0.34));
+  LAY.iR = Math.max(70, Math.min(W * 0.30, (field.h * 0.62) * 0.34, (W / 2 - 10) / 1.85));   // the patch fits a phone
   LAY.icx = W * 0.5;
   LAY.icy = topPad + field.h * 0.36;
   LAY.ihole = { x: LAY.icx + LAY.iR * 0.55, y: LAY.icy - LAY.iR * 0.30 };
-  LAY.iKx = Math.max(LAY.kWidth * 0.55, LAY.icx - LAY.iR * 1.12);
+  LAY.iKx = LAY.icx - LAY.iR * 1.42;   // Kotten beside the three marbles, not in front of them
   LAY.iKy = LAY.icy + LAY.iR * 0.55;
-  LAY.titleY = Math.min(H * 0.80, LAY.iKy + LAY.iR * 0.55);
+  LAY.titleY = Math.min(H * 0.80, LAY.icy + LAY.iR * 1.05 + fsI * 1.1);   // below the patch
 
   placeraOm();
   if (G.fas === 'klar' && !G.drag) kulaTillHand();
 }
 
+/* The course's direction from the hand. A wide screen: the round's angle from the horizontal.
+   A tall screen (a phone, an iPad held upright): the same spread around the diagonal up to the
+   far corner – measured from the horizontal the hole lay along the bottom edge, under the
+   voice credit, with the whole field above it empty. */
+function kursVinkel(cfg) {
+  const g = (cfg.grad || 0) * Math.PI / 180;
+  if (LAY.land) return g;
+  const f = LAY.field;
+  const diag = Math.atan2(f.y0 + LAY.holeR - LAY.hand.y, f.x1 * 0.94 - LAY.hand.x);
+  return diag + g + 18 * Math.PI / 180;
+}
+
 function placeraOm() {                  // hålet, stenarna och kulan följer den nya layouten
   const f = LAY.field;
   const cfg = G.cfg;
-  const a = (cfg.grad || 0) * Math.PI / 180;
+  const a = kursVinkel(cfg);
   const d = (cfg.dist || 0.5) * LAY.maxD;
   const hx = LAY.hand.x + Math.cos(a) * d;
   const hy = LAY.hand.y + Math.sin(a) * d;
@@ -224,14 +237,15 @@ function nyRunda(idx) {
 
 function stenPlatser(n) {               // stenen ligger mitt emellan handen och hålet, lite vid sidan
   const f = LAY.field, ut = [];
-  const a = (G.cfg.grad || 0) * Math.PI / 180;
+  const a = kursVinkel(G.cfg);
   const d = (G.cfg.dist || 0.5) * LAY.maxD;
   for (let i = 0; i < n; i++) {
     const t = 0.46 + i * 0.22;          // andel av vägen fram till hålet
     const side = (i % 2 ? -1 : 1) * (0.20 + 0.06 * i);
     const px = LAY.hand.x + Math.cos(a) * d * t - Math.sin(a) * d * side;
     const py = LAY.hand.y + Math.sin(a) * d * t + Math.cos(a) * d * side;
-    const nx = Math.max(0.06, Math.min(0.94, (px - f.x0) / f.w));
+    const mx = Math.max(0.06, (LAY.ballR * 2.5 + 4) / f.w);   // the whole stone inside the field
+    const nx = Math.max(mx, Math.min(1 - mx, (px - f.x0) / f.w));
     const ny = Math.max(0.08, Math.min(0.94, (py - f.y0) / f.h));
     ut.push({ nx: nx, ny: ny, x: f.x0 + nx * f.w, y: f.y0 + ny * f.h, r: LAY.ballR * 2.5 });
   }
@@ -789,7 +803,7 @@ function drawIntro() {
   drawHal(LAY.ihole.x, LAY.ihole.y, R * 0.52, false);
   /* tre kulor på väg mot hålet */
   for (let i = 0; i < 3; i++) {
-    drawKula(LAY.icx - R * 1.15 + i * R * 0.44, LAY.icy + R * (0.42 - i * 0.20), R * 0.20, KULFARG[i]);
+    drawKula(LAY.icx - R * 0.80 + i * R * 0.35, LAY.icy + R * (0.42 - i * 0.18), R * 0.20, KULFARG[i]);
   }
   drawKotten(LAY.iKx, LAY.iKy, Math.min(140, Math.max(104, LAY.kWidth * 0.92)), true);
 
